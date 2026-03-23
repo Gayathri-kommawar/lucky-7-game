@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky 7 Game</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- MENU -->
+    <div id="menuScreen" class="screen active">
+        <h1>🎲 Lucky 7 Game 🎲</h1>
+
+        <button class="btn" onclick="showSignup()">Signup</button>
+        <button class="btn btn-secondary" onclick="showLogin()">Login</button>
+        <button class="btn btn-danger" onclick="exitApp()">Exit</button>
+    </div>
+
+    <!-- SIGNUP -->
+    <div id="signupScreen" class="screen">
+        <h2>Signup</h2>
+        <input type="text" id="signupUsername" placeholder="Username">
+        <input type="text" id="signupName" placeholder="Name">
+
+        <button class="btn" onclick="signup()">Signup</button>
+        <button class="btn btn-secondary" onclick="showMenu()">Back</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginScreen" class="screen">
+        <h2>Login</h2>
+        <input type="text" id="loginUsername" placeholder="Username">
+
+        <button class="btn" onclick="login()">Login</button>
+
+        <div id="otpSection" class="hidden">
+            <p>OTP: <span id="generatedOTP"></span></p>
+            <input type="text" id="otpInput" placeholder="Enter OTP">
+            <button class="btn" onclick="verifyOTP()">Verify</button>
+        </div>
+
+        <button class="btn btn-secondary" onclick="showMenu()">Back</button>
+    </div>
+
+    <!-- GAME -->
+    <div id="gameScreen" class="screen">
+
+        <div class="user-info">
+            <span id="currentUser"></span> | Score: <span id="score">0</span>
+        </div>
+
+        <div class="bet-options">
+            <button class="btn" onclick="placeBet('+7')">+7</button>
+            <button class="btn" onclick="placeBet('-7')">-7</button>
+            <button class="btn btn-secondary" onclick="placeBet('==7')">==7</button>
+        </div>
+
+        <button class="btn btn-danger" onclick="logout()">Logout</button>
+
+        <div class="dice-container">
+            <div id="dice1" class="dice">?</div>
+            <div id="dice2" class="dice">?</div>
+        </div>
+
+        <h2>Total: <span id="total">?</span></h2>
+
+        <div id="result" class="result hidden"></div>
+    </div>
+
+</div>
+
+<script>
+let users = {};
+let currentUser = null;
+let generatedOTP = null;
+
+function showScreen(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function showMenu(){ showScreen('menuScreen'); }
+function showSignup(){ showScreen('signupScreen'); }
+function showLogin(){ showScreen('loginScreen'); }
+
+function signup(){
+    let u = signupUsername.value.trim();
+    let n = signupName.value.trim();
+
+    if(!u || !n) return alert("Fill all fields");
+
+    users[u] = {name:n, score:0};
+    showGame(u);
+}
+
+function login(){
+    let u = loginUsername.value.trim();
+    if(!users[u]) return alert("User not found");
+
+    generatedOTP = Math.floor(1000+Math.random()*9000);
+    document.getElementById("generatedOTP").textContent = generatedOTP;
+    document.getElementById("otpSection").classList.remove("hidden");
+}
+
+function verifyOTP(){
+    if(otpInput.value == generatedOTP){
+        showGame(loginUsername.value.trim());
+    } else alert("Wrong OTP");
+}
+
+function showGame(u){
+    currentUser = u;
+    document.getElementById("currentUser").textContent = "Welcome, "+users[u].name;
+    document.getElementById("score").textContent = users[u].score;
+    showScreen("gameScreen");
+}
+
+function placeBet(type){
+
+    const d1 = document.getElementById("dice1");
+    const d2 = document.getElementById("dice2");
+
+    d1.classList.add("rolling");
+    d2.classList.add("rolling");
+
+    let roll = setInterval(()=>{
+        d1.textContent = Math.floor(Math.random()*6)+1;
+        d2.textContent = Math.floor(Math.random()*6)+1;
+    },80);
+
+    setTimeout(()=>{
+        clearInterval(roll);
+
+        d1.classList.remove("rolling");
+        d2.classList.remove("rolling");
+
+        let a = Math.floor(Math.random()*6)+1;
+        let b = Math.floor(Math.random()*6)+1;
+        let total = a+b;
+
+        d1.textContent = a;
+        d2.textContent = b;
+        document.getElementById("total").textContent = total;
+
+        let win=false;
+        if(type=="+7" && total>7) win=true;
+        if(type=="-7" && total<7) win=true;
+        if(type=="==7" && total==7) win=true;
+
+        let res = document.getElementById("result");
+        res.classList.remove("hidden");
+
+        if(win){
+            users[currentUser].score += 10;
+            res.textContent="🎉 You Won!";
+            res.className="result win";
+        } else {
+            users[currentUser].score -= 5;
+            res.textContent="😞 You Lost!";
+            res.className="result lose";
+        }
+
+        document.getElementById("score").textContent = users[currentUser].score;
+
+    },900);
+}
+
+function logout(){
+    showMenu();
+}
+
+function exitApp(){
+    if(confirm("Are you sure you want to exit?")){
+        alert("Thanks for playing Lucky 7 🎲");
+        window.close(); // may not close in browser
+    }
+}
+</script>
+
+</body>
+</html>

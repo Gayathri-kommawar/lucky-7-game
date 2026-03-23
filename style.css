@@ -1,0 +1,113 @@
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    width:400px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+.screen{display:none;}
+.screen.active{display:block;}
+
+.btn{
+    padding:12px 25px;
+    margin:8px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(45deg,#ff7a7a,#ffb347);
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.btn-secondary{background:green;}
+.btn-danger{background:red;}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+.user-info{
+    background:#a8e6cf;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+.bet-options{
+    margin:15px;
+}
+
+.dice-container{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin:30px 0;
+}
+
+/* 🎲 Dice Style */
+.dice{
+    width:110px;
+    height:110px;
+    background:#dcdcdc;
+    border-radius:25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:3rem;
+    font-weight:bold;
+    color:#555;
+    box-shadow:
+        inset 5px 5px 10px rgba(0,0,0,0.1),
+        inset -5px -5px 10px rgba(255,255,255,0.7),
+        0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* 🔥 Smooth Bounce Animation */
+.dice.rolling{
+    animation:bounceRoll 0.9s ease;
+}
+
+@keyframes bounceRoll{
+    0%{transform:scale(1);}
+    25%{transform:scale(1.2) translateY(-15px);}
+    50%{transform:scale(0.9) translateY(5px);}
+    75%{transform:scale(1.1) translateY(-10px);}
+    100%{transform:scale(1);}
+}
+
+.result{
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.result.win{
+    background:#d4edda;
+    color:green;
+}
+
+.result.lose{
+    background:#f8d7da;
+    color:red;
+}
+
+.hidden{
+    display:none;
+}
